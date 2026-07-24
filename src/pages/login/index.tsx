@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
-import { TextField, Button, Box, Typography, Paper } from "@mui/material";
+import { TextField, Box, Typography, Paper } from "@mui/material";
 import logo from "../../assets/logo.png";
+import AppButton from "../../components/Button";
+import AppTextField from "../../components/TextField";
 
 export default function Login() {
   const [groupName, setGroupName] = useState("");
@@ -58,77 +60,13 @@ export default function Login() {
           </Typography>
         </Box>
 
-        <TextField
-          label="Nome do grupo"
-          fullWidth
-          value={groupName}
-          onChange={(e) => setGroupName(e.target.value)}
-          InputLabelProps={{ style: { color: "#b9bbbe" } }}
-          sx={{
-            borderRadius: "18px",
-            backgroundColor: "#202225",
-            "& .MuiOutlinedInput-root": {
-              color: "#ffffff",
-              "& fieldset": { borderColor: "rgba(255, 255, 255, 0.1)" },
-              "&:hover fieldset": { borderColor: "#00c853" },
-              "&.Mui-focused fieldset": { borderColor: "#7c4dff" },
-            },
-          }}
-        />
+        <AppTextField label="Nome do grupo" value={groupName} />
 
-        <TextField
-          label="Seu nome"
-          fullWidth
-          value={nickname}
-          onChange={(e) => setNickname(e.target.value)}
-          InputLabelProps={{ style: { color: "#b9bbbe" } }}
-          sx={{
-            borderRadius: "18px",
-            backgroundColor: "#202225",
-            "& .MuiOutlinedInput-root": {
-              color: "#ffffff",
-              "& fieldset": { borderColor: "rgba(255, 255, 255, 0.1)" },
-              "&:hover fieldset": { borderColor: "#00c853" },
-              "&.Mui-focused fieldset": { borderColor: "#7c4dff" },
-            },
-          }}
-        />
+        <AppTextField label="Seu nome" value={nickname} />
 
-        <Button
-          variant="contained"
-          fullWidth
-          onClick={handleCreate}
-          sx={{
-            borderRadius: "999px",
-            py: 1.5,
-            mt: 1,
-            backgroundColor: "#00c853",
-            color: "#ffffff",
-            fontWeight: 700,
-            "&:hover": {
-              backgroundColor: "#00e676",
-            },
-          }}
-        >
-          Criar grupo
-        </Button>
+        <AppButton>Criar grupo</AppButton>
 
-        <Button
-          variant="outlined"
-          fullWidth
-          sx={{
-            borderRadius: "999px",
-            py: 1.5,
-            color: "#7c4dff",
-            borderColor: "#7c4dff",
-            "&:hover": {
-              backgroundColor: "rgba(124, 77, 255, 0.08)",
-              borderColor: "#7c4dff",
-            },
-          }}
-        >
-          Entrar com código
-        </Button>
+        <AppButton variantType="secondary">Entrar com Código</AppButton>
       </Paper>
     </Box>
   );

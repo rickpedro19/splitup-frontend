@@ -12,25 +12,63 @@ export default function Home() {
     {
       mes: "Janeiro",
       contas: [
-        { nome: "Aluguel", valor: "R$ 1.500,00", pagoPor: "Rick" },
-        { nome: "Internet", valor: "R$ 120,00", pagoPor: "Paula" },
-        { nome: "Mercado", valor: "R$ 680,00", pagoPor: "Rick" },
+        {
+          nome: "Aluguel",
+          valor: "R$ 1.500,00",
+          pagoPor: "Rick",
+          tipo: "fixa",
+        },
+        {
+          nome: "Internet",
+          valor: "R$ 120,00",
+          pagoPor: "Paula",
+          tipo: "fixa",
+        },
+        {
+          nome: "Mercado",
+          valor: "R$ 680,00",
+          pagoPor: "Rick",
+          tipo: "parcelada",
+          parcela: "1/4",
+        },
       ],
     },
     {
       mes: "Fevereiro",
       contas: [
-        { nome: "Aluguel", valor: "R$ 1.500,00", pagoPor: "Rick" },
-        { nome: "Energia", valor: "R$ 210,00", pagoPor: "Paula" },
-        { nome: "Streaming", valor: "R$ 89,90", pagoPor: "Rick" },
+        {
+          nome: "Aluguel",
+          valor: "R$ 1.500,00",
+          pagoPor: "Rick",
+          tipo: "fixa",
+        },
+        { nome: "Energia", valor: "R$ 210,00", pagoPor: "Paula", tipo: "fixa" },
+        {
+          nome: "Streaming",
+          valor: "R$ 89,90",
+          pagoPor: "Rick",
+          tipo: "parcelada",
+          parcela: "2/4",
+        },
       ],
     },
     {
       mes: "Marco",
       contas: [
-        { nome: "Aluguel", valor: "R$ 1.500,00", pagoPor: "Rick" },
-        { nome: "Agua", valor: "R$ 98,40", pagoPor: "Paula" },
-        { nome: "Farmacia", valor: "R$ 145,70", pagoPor: "Paula" },
+        {
+          nome: "Aluguel",
+          valor: "R$ 1.500,00",
+          pagoPor: "Rick",
+          tipo: "fixa",
+        },
+        { nome: "Agua", valor: "R$ 98,40", pagoPor: "Paula", tipo: "fixa" },
+        {
+          nome: "Farmacia",
+          valor: "R$ 145,70",
+          pagoPor: "Paula",
+          tipo: "parcelada",
+          parcela: "3/4",
+        },
       ],
     },
   ];
@@ -158,7 +196,7 @@ export default function Home() {
                   "&:hover": { backgroundColor: "#00e676" },
                 }}
               >
-                Criar conta mensal
+                Criar conta do mês
               </Button>
 
               <Button
@@ -202,7 +240,7 @@ export default function Home() {
               style={{ marginTop: "24px" }}
             >
               <p className="mb-3 text-center text-sm font-semibold uppercase tracking-[0.18em] text-[#a8aeb8]">
-                Conta mensal
+                Contas do mês
               </p>
 
               <div className="mx-auto w-[92%]">
@@ -251,9 +289,10 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="mb-3 grid grid-cols-[1.4fr_1fr_1fr] gap-3 rounded-[14px] bg-[#2b2d31] px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#8f96a3]">
+              <div className="mb-3 grid grid-cols-[1.2fr_0.9fr_0.8fr_0.8fr] gap-3 rounded-[14px] bg-[#2b2d31] px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#8f96a3]">
                 <span className="text-center">Nome</span>
                 <span className="text-center">Valor</span>
+                <span className="text-center">Tipo</span>
                 <span className="text-center">Pago por</span>
               </div>
 
@@ -261,13 +300,16 @@ export default function Home() {
                 {contasDoMes.map((conta) => (
                   <div
                     key={`${mesSelecionado}-${conta.nome}`}
-                    className="grid grid-cols-[1.4fr_1fr_1fr] gap-3 rounded-[16px] border border-[#ffffff0d] bg-[#3a3d44] px-6 py-4 text-center text-sm text-white"
+                    className="grid grid-cols-[1.2fr_0.9fr_0.8fr_0.8fr] gap-3 rounded-[16px] border border-[#ffffff0d] bg-[#3a3d44] px-6 py-4 text-center text-sm text-white"
                   >
                     <span className="text-center font-semibold">
                       {conta.nome}
                     </span>
                     <span className="text-center text-[#9fe6bc]">
                       {conta.valor}
+                    </span>
+                    <span className="text-center text-[#d7dbe2]">
+                      {conta.tipo === "parcelada" ? conta.parcela : "fixa"}
                     </span>
                     <span className="text-center text-[#d7dbe2]">
                       {conta.pagoPor}
